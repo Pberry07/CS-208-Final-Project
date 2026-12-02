@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h1= 'Customer Comments'
+  nav
+    form(method='POST' action='/')
+      button(type='submit') Home
+  ol
+  each val in todos
+    li
+      span= val.task
+  hr
+  h2 Add a new Comment
+  form(method='POST' action='/create')
+    label(for='task') Comment:
+    input(type='text', name='task', id='task', required)
+    button(type='submit') Create Comment

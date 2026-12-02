@@ -1,8 +1,17 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+:root {
+  --bg-color: #F7F7F7;
+  --text-color: #000000;
+}
+html.dark-mode {
+  --bg-color: #10291D;
+  --text-color: #F7F7F7;
+}
+html{
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }
 
 a {
   color: #00B7FF;
 }
+

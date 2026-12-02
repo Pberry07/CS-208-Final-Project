@@ -1,7 +1,19 @@
 doctype html
-html
+html(id='html')
+  button(id='toggle') Dark Mode 
+  script. 
+    const btn = document.getElementById('toggle');
+    const htmlBody = document.getElementById('html')
+    btn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+      }
   head
     title= title
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
     block content
+  

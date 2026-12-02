@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  header
+    h1= title
+    h3 Welcome to Downtown Donuts
+
+    nav
+        form(method='POST' action='/comments')
+            input(type='hidden', name='comments', value='')
+            button(type='submit') Customer Comments
+    
+        
+    
+
