@@ -1,17 +1,38 @@
 :root {
   --bg-color: #F7F7F7;
   --text-color: #000000;
+  --border-color: #000000;
 }
 html.dark-mode {
   --bg-color: #10291D;
   --text-color: #F7F7F7;
+  --border-color: #7E7F9A;
 }
 html{
   background-color: var(--bg-color);
   color: var(--text-color);
+  border-bottom-color: var(--border-color);
+}
+#downtownDonuts {
+  font-family: 'Italianno', cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+li {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+}
+.horizontal-line{
+  flex: 1;
+  border-bottom: 1px dotted;
 }
 
-a {
-  color: #00B7FF;
+.discription{
+  font-weight: 1;
+  font-size: 13px;
+}
+#right{
+  text-align: right;
 }
 
