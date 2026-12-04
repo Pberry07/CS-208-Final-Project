@@ -11,13 +11,16 @@ router.get('/menu', function (req, res, next) {
 router.get('/about', function (req, res, next) {
     res.render('about_us', { title: 'About Us'});
 });
+router.get('/error', function (req, res, next){
+    res.render('error', { title: 'Error'});
+});
 router.post('/create', function (req, res, next) {
     const { task } = req.body;
     try {
       req.db.query('INSERT INTO todos (task) VALUES (?);', [task], (err, results) => {
         if (err) {
           console.error('Error adding todo:', err);
-          return res.status(500).send('Error adding todo');
+          return res.redirect('/error');
         }
         console.log('Todo added successfully:', results);
         // Redirect to the home page after adding
@@ -25,6 +28,7 @@ router.post('/create', function (req, res, next) {
         
       });
     } catch (error) {
+
       console.error('Error adding todo:', error);
       res.status(500).send('Error adding todo');
     }
@@ -35,7 +39,7 @@ router.get('/comments', function (req, res, next) {
       req.db.query('SELECT * FROM todos;', (err, results) => {
       if (err) {
         console.error('Error fetching todos:', err);
-        return res.status(500).send('Error fetching todos');
+        return res.redirect('/error');
       }
       res.render('comments', { title: 'Customer Comments', todos: results });
     });

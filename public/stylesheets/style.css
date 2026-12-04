@@ -3,6 +3,7 @@
   --text-color: #000000;
   --border-color: #000000;
   --nav-bg-color: #7E7F9A;
+  font-family: 'Montserrat';
 }
 html.dark-mode {
   --bg-color: #10291D;
