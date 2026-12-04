@@ -15,6 +15,7 @@ block content
   script. 
     const form = document.getElementById('subForm');
     const input = document.getElementById('task');
+    const button = document.getElementById('subBtn');
     form.addEventListener('submit', (event) => {
       const text = input.value.trim();
       if(text === '' || text.length > 255){
@@ -23,5 +24,9 @@ block content
       } else {
         console.log('event happened')
       }
-      
+      if (form.classList.contains('submitting')) {
+        event.preventDefault();
+        return;
+      }
+      form.classList.add('submitting')
     });

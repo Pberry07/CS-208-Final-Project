@@ -22,6 +22,7 @@ router.post('/create', function (req, res, next) {
         console.log('Todo added successfully:', results);
         // Redirect to the home page after adding
         res.redirect('/comments');
+        
       });
     } catch (error) {
       console.error('Error adding todo:', error);
