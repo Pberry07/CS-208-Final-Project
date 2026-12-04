@@ -8,7 +8,20 @@ block content
       span= val.task + " | " + new Date(val.timepoint).toLocaleDateString('en-US')
   hr
   h2 Add a new Comment
-  form(method='POST' action='/create')
+  form(method='POST' action='/create' id='subForm')
     label(for='task') Comment:
     input(type='text', name='task', id='task', required)
-    button(type='submit') Create Comment
+    button(type='submit' class='subBtn') Create Comment
+  script. 
+    const form = document.getElementById('subForm');
+    const input = document.getElementById('task');
+    form.addEventListener('submit', (event) => {
+      const text = input.value.trim();
+      if(text === '' || text.length > 255){
+        event.preventDefault();
+        console.log('event stoped')
+      } else {
+        console.log('event happened')
+      }
+      
+    });
