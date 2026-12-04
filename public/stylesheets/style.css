@@ -47,6 +47,10 @@ nav{
   padding: 12px;
   border-color: #000000;
 }
+.navBtn:hover{
+  background-color: rgba(0,0,0,5%);
+  
+}
 .horizontal-line{
   flex: 1;
   border-bottom: 1px dotted;
@@ -70,5 +74,8 @@ img {
 .link{
   position: absolute;
   right: 0;
+}
+a {
+  color: var(--text-color);
 }
 
