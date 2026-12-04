@@ -3,9 +3,21 @@ extends layout
 block content
   h1= 'Customer Comments'
   ol
-  each val in todos
-    li
-      span= val.task + " | " + new Date(val.timepoint).toLocaleDateString('en-US')
+  - var limit = 10;
+    each val, index in todos
+      li(class=index < limit ? '' : 'hidden')
+        span= val.task + " | " + new Date(val.timepoint).toLocaleDateString('en-US')
+  button(type='button' id ='showMore') Show More
+  script. 
+    let limit = #{limit};
+    const showMore = document.getElementById('showMore');
+    const list = document.querySelectorAll('li');
+    showMore.addEventListener('click', () =>{
+      limit += 10;
+      for (let i = 0; i < limit && i < list.length; i++) {
+        list[i].classList.remove('hidden');
+      }
+    });
   hr
   h2 Add a new Comment
   form(method='POST' action='/create' id='subForm')
