@@ -5,7 +5,7 @@ block content
   ol
   each val in todos
     li
-      span= val.task
+      span= val.task + " | " + new Date(val.timepoint).toLocaleDateString('en-US')
   hr
   h2 Add a new Comment
   form(method='POST' action='/create')

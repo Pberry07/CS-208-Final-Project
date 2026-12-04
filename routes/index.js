@@ -5,8 +5,11 @@ var router = express.Router();
 router.get('/', function(req, res, next){
   res.render('home', { title: 'Home Page'});
 });
-router.post('/', function(req, res, next){
-  res.render('home', { title: 'Home Page'});
+router.get('/menu', function (req, res, next) {
+    res.render('menu', { title: 'Menu'});
+});
+router.get('/about', function (req, res, next) {
+    res.render('about_us', { title: 'About Us'});
 });
 router.post('/create', function (req, res, next) {
     const { task } = req.body;
@@ -26,7 +29,7 @@ router.post('/create', function (req, res, next) {
     }
 });
 
-router.post('/comments', function (req, res, next) {
+router.get('/comments', function (req, res, next) {
     try {
       req.db.query('SELECT * FROM todos;', (err, results) => {
       if (err) {
@@ -40,12 +43,7 @@ router.post('/comments', function (req, res, next) {
       res.status(500).send('Error fetching items');
     }
 });
-router.post('/menu', function (req, res, next) {
-    res.render('menu', { title: 'Menu'});
-});
-router.post('/about', function (req, res, next) {
-    res.render('about_us', { title: 'About Us'});
-});
+
 
 
 

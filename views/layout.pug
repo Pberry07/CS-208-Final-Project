@@ -5,17 +5,17 @@ html(id='html')
     title= title
     link(rel='stylesheet', href='/stylesheets/style.css')
 
-    nav
-      form(method='POST' action='/' class='nav')
+    nav(class='dirctional')
+      form(method='GET' action='/' class='nav')
         button(type='submit' class='navBtn') Home
-      form(method='POST' action='/menu' class='nav')
+      form(method='GET' action='/menu' class='nav')
         button(type='submit' class='navBtn') Menu
-      form(method='POST' action='/comments' class='nav')
+      form(method='GET' action='/comments' class='nav')
         input(type='hidden', name='comments', value='')
         button(type='submit' class='navBtn') Customer Comments
-      form(method='POST' action='/about' class='nav')
+      form(method='GET' action='/about' class='nav')
         button(type='submit' class='navBtn') About Us
-      form(method='POST' action='' class='nav')
+      form(method='GET' action='' class='nav')
         button(id='toggle' class='navBtn') Dark Mode 
         script. 
           const btn = document.getElementById('toggle');
