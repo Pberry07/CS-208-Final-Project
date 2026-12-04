@@ -43,6 +43,9 @@ router.post('/comments', function (req, res, next) {
 router.post('/menu', function (req, res, next) {
     res.render('menu', { title: 'Menu'});
 });
+router.post('/about', function (req, res, next) {
+    res.render('about_us', { title: 'About Us'});
+});
 
 
 

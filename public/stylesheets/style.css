@@ -2,11 +2,13 @@
   --bg-color: #F7F7F7;
   --text-color: #000000;
   --border-color: #000000;
+  --nav-bg-color: #7E7F9A;
 }
 html.dark-mode {
   --bg-color: #10291D;
   --text-color: #F7F7F7;
   --border-color: #7E7F9A;
+  --nav-bg-color: #F7C64A;
 }
 html{
   background-color: var(--bg-color);
@@ -23,10 +25,27 @@ li {
   flex: 1;
   justify-content: space-between;
 }
-.box {
+nav{
   display: flex;
-  flex: 1;
-  justify-content: space-between;
+  background-color: var(--nav-bg-color);
+  justify-content: flex-end;
+  align-items: center;
+}
+.nav{
+  background-color: transparent;
+  color: var(--nav-text-color);
+  padding: 12px;
+  
+}
+.navBtn{
+  background-color: transparent;
+  border: none;
+  font-size: 15px;
+  
+  border-right: var(--text-color) solid;
+  color: var(--bg-color);
+  padding: 12px;
+  border-color: #000000;
 }
 .horizontal-line{
   flex: 1;
@@ -37,12 +56,19 @@ li {
   margin-top: 10px;
   margin-bottom: 0px;
 }
-
 .discription{
   font-weight: 1;
   font-size: 13px;
 }
 #right{
   text-align: right;
+}
+img {
+  height: 15%;
+  width: 15%;
+}
+.link{
+  position: absolute;
+  right: 0;
 }
 
